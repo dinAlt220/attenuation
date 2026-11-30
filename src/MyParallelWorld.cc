@@ -32,28 +32,45 @@ void MyParallelWorld::Construct()
     G4VPhysicalVolume* ghostWorld = GetWorld();
     G4LogicalVolume* worldLogical = ghostWorld->GetLogicalVolume();
 
+    // int D = 0;
+
+    // for (G4int i = 0; i < 100; i++)
+    // {
+    //     for (G4int j = 0; j < 100; j++)
+    //     {
+    //         G4double x = i*m;
+    //         G4double y = j*m;
+
+
+    //         G4Tubs* solid_d = new G4Tubs("solid_det_" + std::to_string(i), 0*mm, (37.5)*mm, 200*m, 0*deg, 360*deg);
+    //         log_det[i] = new G4LogicalVolume(solid_d, 0, "log_det_" + std::to_string(D));
+    //         new G4PVPlacement(0, G4ThreeVector(x, y, -200*m), log_det[i],
+    //                   "det_" + std::to_string(i), worldLogical, false, 0);
+
+    //         D++;
+
+    //     }
+
+
+    // }
+
+
     int D = 0;
 
-    for (G4int i = 0; i < 100; i++)
+    for (G4int i = 0; i < 400; i++)
     {
-        for (G4int j = 0; j < 100; j++)
-        {
-            G4double x = i*m;
-            G4double y = j*m;
 
+        G4Tubs* solid_d = new G4Tubs("solid_det_" + std::to_string(i), 0*m, 100*m, 0.05*mm, 0*deg, 360*deg);
+        log_det[i] = new G4LogicalVolume(solid_d, 0, "log_det_" + std::to_string(D));
+        new G4PVPlacement(0, G4ThreeVector(0, 0, (-0.0001 - i)*m), log_det[i],
+                  "det_" + std::to_string(i), worldLogical, false, 0);
 
-            G4Tubs* solid_d = new G4Tubs("solid_det_" + std::to_string(i), 0*mm, (37.5)*mm, 200*m, 0*deg, 360*deg);
-            log_det[i] = new G4LogicalVolume(solid_d, 0, "log_det_" + std::to_string(D));
-            new G4PVPlacement(0, G4ThreeVector(x, y, -200*m), log_det[i],
-                      "det_" + std::to_string(i), worldLogical, false, 0);
+        D++;
 
-            D++;
-
-        }
+        
 
 
     }
-
 
 
 
