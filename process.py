@@ -2,9 +2,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 import os
 
-time = (0.0174641 * 2000) / 60 / 60 / 24
+time = (0.00812285 * 2000) / 60 / 60 / 24
 
-# dir = "/home/alion/simulation/data_muons/attenuation/"
+# dir = "/home/alion/simulation/data_M/attenuation/"
 
 
 # data = np.zeros((400, 90, 360))
@@ -50,8 +50,9 @@ for i in range(data.shape[0]):
 
 I = np.array(I)
 
+I = np.roll(I,-1)
 
-plt.plot(I / time / 10000, lw = 3, label=r'$\theta$ = 0-90')
+plt.plot(I[::-1] / time / (np.pi * 100**2) / 24 / 60, lw = 3, label=r'$\theta$ = 0-90')
 
 # plt.xlabel("Depth [m]")
 # plt.ylabel("Muons / [day * len_m]")
@@ -71,21 +72,22 @@ for i in range(data.shape[0]):
 	for k in range(3):
 		add.append(np.sum(data[i][30*k:30 + 30*k]))
 	add = np.array(add)
+
 	I.append(add)
 
 I = np.array(I)
 
 
-plt.plot(I[:,0] / time / 10000, label=r'$\theta$ = 0-30')
+plt.plot(np.roll(I[:,0],-1)[::-1] / time / (np.pi * 100**2) / 24 / 60, label=r'$\theta$ = 0-30')
 
-plt.plot(I[:,1] / time / 10000, label=r'$\theta$ = 30-60')
+plt.plot(np.roll(I[:,1],-1)[::-1] / time / (np.pi * 100**2) / 24 / 60, label=r'$\theta$ = 30-60')
 
-plt.plot(I[:,2] / time / 10000, label=r'$\theta$ = 60-90')
+plt.plot(np.roll(I[:,2],-1)[::-1] / time / (np.pi * 100**2) / 24 / 60, label=r'$\theta$ = 60-90')
 
 
 plt.legend(fontsize=15)
 plt.xlabel("Depth [m]", fontsize = 15)
-plt.ylabel("Muons / [day * len_m]", fontsize = 15)
+plt.ylabel("Muons / [min * m2]", fontsize = 15)
 plt.grid(True, which='major', color='black', linewidth=0.8, linestyle='-')
 plt.grid(True, which='minor', color='gray', linewidth=0.4, linestyle='--')
 plt.yscale("log")
